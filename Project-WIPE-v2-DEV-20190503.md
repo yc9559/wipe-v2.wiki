@@ -11,6 +11,14 @@
 - `restore` 还原参数到开机后首次运行该脚本时备份的参数
 - `perfd [disable|enable]` 永久禁用/恢复Perfd(Performance boost config以及温控请使用第三方工具处理)
 
+脚本使用案例：
+1. `sh /data/powercfg.sh` 执行默认操作，等效于`sh /data/powercfg.sh balance` 切换到均衡模式
+2. `sh /data/powercfg.sh debug` 执行当前性能配置的参数自检，显示与应用失败的参数
+3. `sh /data/powercfg.sh restore` 还原到powercfg在开机后首次执行时备份的参数，方便参数对比测试
+4. `sh /data/powercfg.sh level 0` 切换到性能配置0，也就是低延迟模式
+5. `sh /data/powercfg.sh level 6` 切换到性能配置6，其中续航最长的模式，可能卡顿情况比较严重
+6. `sh /data/powercfg.sh perfd disable` 永久禁用Perfd，防止触摸时强制提升频率以及冲突导致满负载
+
 性能配置与以前powercfg的4种模式的对应关系：  
 - 0 -> fast 低延迟
 - 1 -> performance 费电
